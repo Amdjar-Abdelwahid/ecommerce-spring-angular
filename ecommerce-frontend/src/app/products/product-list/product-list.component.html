@@ -1,0 +1,86 @@
+<div class="page-header fade-in">
+    <div class="header-content">
+        <h2 class="page-title">Gestion des Produits</h2>
+        <p class="page-subtitle">Gérez vo tre catalogue de produits en toute simplicité</p>
+    </div>
+
+    <div class="header-actions">
+        <button class="btn btn-primary" (click)="addProduct()">
+            <i class="fas fa-plus"></i>
+            <span>Nouveau Produit</span>
+        </button>
+        <a routerLink="/categories" class="btn btn-secondary">
+            <i class="fas fa-folder"></i>
+            <span>Catégories</span>
+        </a>
+    </div>
+</div>
+
+<div class="card fade-in">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="th-id">#ID</th>
+                    <th>Produit</th>
+                    <th>Prix</th>
+                    <th>Stock</th>
+                    <th>Catégorie</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let product of products" class="table-row">
+                    <td><span class="id-badge">#{{ product.id }}</span></td>
+                    <td>
+                        <div class="product-info">
+                            <div class="product-icon">
+                                <i class="fas fa-box-open"></i>
+                            </div>
+                            <span class="product-name">{{ product.name }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="price-tag">{{ formatPrice(product.price) }}</span>
+                    </td>
+                    <td>
+                        <span class="stock-badge" [class.low-stock]="product.stock < 10"
+                            [class.out-of-stock]="product.stock === 0">
+                            {{ product.stock }} unités
+                        </span>
+                    </td>
+                    <td>
+                        <span class="category-badge">
+                            <i class="fas fa-tag"></i>
+                            {{ product.category?.name || 'Non classé' }}
+                        </span>
+                    </td>
+                    <td class="text-right">
+                        <div class="action-buttons">
+                            <button class="btn-icon btn-edit" (click)="editProduct(product.id!)" title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" (click)="deleteProduct(product.id!)" title="Supprimer">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                <tr *ngIf="products.length === 0">
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3>Aucun produit trouvé</h3>
+                            <p>Commencez par ajouter votre premier produit au catalogue.</p>
+                            <button class="btn btn-primary mt-4" (click)="addProduct()">
+                                Créer un produit
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

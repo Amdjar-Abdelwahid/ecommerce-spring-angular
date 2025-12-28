@@ -1,0 +1,81 @@
+<div class="form-container fade-in">
+    <div class="card">
+        <div class="card-header">
+            <h2>{{ isEditMode ? 'Modifier le produit' : 'Nouveau produit' }}</h2>
+            <p class="subtitle">Remplissez les informations ci-dessous pour {{ isEditMode ? 'mettre à jour' : 'créer' }}
+                un produit.</p>
+        </div>
+
+        <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="form-content">
+            <div class="form-group full-width">
+                <label for="name" class="form-label">Nom du produit <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <i class="fas fa-box input-icon"></i>
+                    <input type="text" id="name" formControlName="name" class="form-control"
+                        placeholder="Ex: Laptop Gamer MSI"
+                        [class.error]="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+                </div>
+                <div class="error-message" *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+                    <i class="fas fa-exclamation-circle"></i> Le nom est obligatoire
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half-width">
+                    <label for="price" class="form-label">Prix (MAD) <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-tag input-icon"></i>
+                        <input type="number" id="price" formControlName="price" class="form-control" step="0.01"
+                            placeholder="0.00"
+                            [class.error]="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+                    </div>
+                    <div class="error-message"
+                        *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+                        <i class="fas fa-exclamation-circle"></i> Prix invalide
+                    </div>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="stock" class="form-label">Stock initial <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-layer-group input-icon"></i>
+                        <input type="number" id="stock" formControlName="stock" class="form-control" placeholder="0"
+                            [class.error]="productForm.get('stock')?.invalid && productForm.get('stock')?.touched">
+                    </div>
+                    <div class="error-message"
+                        *ngIf="productForm.get('stock')?.invalid && productForm.get('stock')?.touched">
+                        <i class="fas fa-exclamation-circle"></i> Stock invalide
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="categoryId" class="form-label">Catégorie <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <i class="fas fa-folder input-icon"></i>
+                    <select id="categoryId" formControlName="categoryId" class="form-control custom-select"
+                        [class.error]="productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched">
+                        <option value="">-- Sélectionner une catégorie --</option>
+                        <option *ngFor="let category of categories" [value]="category.id">
+                            {{ category.name }}
+                        </option>
+                    </select>
+                </div>
+                <div class="error-message"
+                    *ngIf="productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched">
+                    <i class="fas fa-exclamation-circle"></i> La catégorie est requise
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" (click)="cancel()">
+                    Annuler
+                </button>
+                <button type="submit" class="btn btn-primary" [disabled]="!productForm.valid">
+                    <i class="fas fa-save"></i>
+                    {{ isEditMode ? 'Enregistrer les modifications' : 'Créer le produit' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

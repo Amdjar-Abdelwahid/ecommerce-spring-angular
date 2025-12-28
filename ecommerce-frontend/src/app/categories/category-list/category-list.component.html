@@ -1,0 +1,70 @@
+<div class="page-header fade-in">
+  <div class="header-content">
+    <h2 class="page-title">Gestion des Catégories</h2>
+    <p class="page-subtitle">Organisez vos produits efficacement</p>
+  </div>
+
+  <div class="header-actions">
+    <button class="btn btn-primary" (click)="addCategory()">
+      <i class="fas fa-plus"></i>
+      <span>Nouvelle Catégorie</span>
+    </button>
+    <a routerLink="/products" class="btn btn-secondary">
+      <i class="fas fa-box"></i>
+      <span>Voir les Produits</span>
+    </a>
+  </div>
+</div>
+
+<div class="card fade-in">
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="th-id">#ID</th>
+          <th>Nom de la catégorie</th>
+          <th>Description</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let category of categories" class="table-row">
+          <td><span class="id-badge">#{{ category.id }}</span></td>
+          <td>
+            <div class="category-info">
+              <div class="category-icon">
+                <i class="fas fa-folder"></i>
+              </div>
+              <span class="category-name">{{ category.name }}</span>
+            </div>
+          </td>
+          <td class="description-cell">{{ category.description || 'Aucune description' }}</td>
+          <td class="text-right">
+            <div class="action-buttons">
+              <button class="btn-icon btn-edit" (click)="editCategory(category.id!)" title="Modifier">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn-icon btn-delete" (click)="deleteCategory(category.id!)" title="Supprimer">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="categories.length === 0">
+          <td colspan="4">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <i class="fas fa-folder-open"></i>
+              </div>
+              <h3>Aucune catégorie trouvée</h3>
+              <p>Créez des catégories pour organiser vos produits.</p>
+              <button class="btn btn-primary mt-4" (click)="addCategory()">
+                Créer une catégorie
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
