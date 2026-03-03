@@ -6,6 +6,7 @@ Ce projet implémente une architecture complète séparant le Backend (Spring Bo
 **Auteur :** Abdelwahid Amdjar (5IIR G4)
 
 ## 🚀 Fonctionnalités
+
 - Gestion des Catégories (CRUD)
 - Gestion des Produits (CRUD)
 - Architecture RESTfull
